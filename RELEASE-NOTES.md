@@ -1,5 +1,9 @@
 # Unreleased - 0.3.1
 
+## OKE
+
+- Upgrade the official upstream OKE module from `v5.5.2` to `v5.5.4`. This includes the disabled-subnet planning fix and preserves explicit network security group creation modes when NSG IDs are unknown until apply, so Landing Zone networking and OKE can be planned together.
+
 ## Compute and Storage
 
 - [Issue 51](https://github.com/oci-landing-zones/terraform-oci-modules-workloads/issues/51): set `instances_configuration.instances.<key>.enable_backup_policy` or `storage_configuration.block_volumes.<key>.enable_backup_policy` to false to skip the individual backup-policy assignment. Both switches default to true, including when omitted or null. Removing an existing assignment preserves the volume and its backups. Policy names, bronze defaults and volume resource addresses retain their existing behavior; computed policy values can still resolve during apply.
