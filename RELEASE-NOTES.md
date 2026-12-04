@@ -2,7 +2,7 @@
 
 ## OKE
 
-- Upgrade the official upstream OKE module from `v5.5.2` to `v5.5.3`. Disabled subnets are filtered before evaluating unknown subnet IDs, fixing the `Invalid for_each argument` error when planning new Landing Zone networking and OKE together. No input or resource-address changes are introduced by this upgrade.
+- Upgrade the official upstream OKE module from `v5.5.2` to `v5.5.4`. This includes the disabled-subnet planning fix and preserves explicit network security group creation modes when NSG IDs are unknown until apply, so Landing Zone networking and OKE can be planned together.
 
 ## Compute and Storage
 
