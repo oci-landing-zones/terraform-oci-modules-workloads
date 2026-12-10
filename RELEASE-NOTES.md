@@ -1,3 +1,9 @@
+# Unreleased - 0.4.0
+
+## Object Storage
+
+1. Added the [Object Storage module](./object-storage/) for private buckets with compartment and Vault key references, tags, storage tiers, versioning, object events, and lifecycle rules. See [Orchestrator issue #64](https://github.com/oci-landing-zones/terraform-oci-modules-orchestrator/issues/64).
+
 # December 21, 2026 Release Notes - 0.3.1
 
 ## OCI provider compatibility
