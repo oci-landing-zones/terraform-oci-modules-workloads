@@ -302,12 +302,13 @@ of byte-identical serialized resource objects; downstream consumers must be chec
 against the fields they actually use. Legacy `nodes` remains available regardless
 of `enable_output`; the other three outputs honor that flag.
 
-Requires Terraform >=1.4 (for built-in validation guards) and OCI provider >=8.19,
-<9. Tested locally with **Terraform 1.5.7, OCI 8.29.0, cloudinit 2.4.1**. Cloudinit
-is required by the official workers submodule even though boot scripts are
-disabled. The root module also loads Helm, null, random, time and transitive HTTP provider
-dependencies, even with ancillary features disabled. Its `oci.home` alias is
-mapped internally to the supplied OCI provider; IAM writes are disabled.
+The module requires Terraform 1.4 or later and OCI provider 8.19.0 or later.
+Terraform 1.5.7 validation passed with OCI providers 8.19.0, 8.29.0, 9.16.0 and
+10.0.0. The official workers submodule requires Cloudinit even when boot scripts
+are disabled. The root module also loads Helm, null, random, time and HTTP
+providers even when ancillary features are disabled. The wrapper maps the
+`oci.home` alias to the supplied OCI provider and disables IAM writes.
+
 For Terraform 1.5, pass `providers = { oci = oci }` explicitly when calling the
 wrapper, as shown in the example. It
 creates an auxiliary random state-ID resource. Callers should lock tested provider

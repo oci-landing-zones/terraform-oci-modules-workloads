@@ -2,6 +2,7 @@
 
 ## OKE
 
+- The OKE module now accepts OCI provider 8.19.0 or later. The previous upper bound prevented callers such as Orchestrator from selecting 9.x or newer, even when they configured no OKE clusters.
 - Upgrade the official upstream OKE module from `v5.5.2` to `v5.5.4`. This includes the disabled-subnet planning fix and preserves explicit network security group creation modes when NSG IDs are unknown until apply, so Landing Zone networking and OKE can be planned together.
 
 ## Compute and Storage
