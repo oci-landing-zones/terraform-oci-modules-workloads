@@ -303,8 +303,7 @@ against the fields they actually use. Legacy `nodes` remains available regardles
 of `enable_output`; the other three outputs honor that flag.
 
 The module requires Terraform 1.4 or later and OCI provider 8.19.0 or later.
-Terraform 1.5.7 validation passed with OCI providers 8.19.0, 8.29.0, 9.16.0 and
-10.0.0. The official workers submodule requires Cloudinit even when boot scripts
+The official workers submodule requires Cloudinit even when boot scripts
 are disabled. The root module also loads Helm, null, random, time and HTTP
 providers even when ancillary features are disabled. The wrapper maps the
 `oci.home` alias to the supplied OCI provider and disables IAM writes.
