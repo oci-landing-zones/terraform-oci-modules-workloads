@@ -1,5 +1,9 @@
 # Unreleased - 0.3.1
 
+## OCI provider compatibility
+
+- The OKE module now allows OCI provider 9.x and later. The minimum remains `8.19.0`. Terraform keeps a compatible version recorded in the root lock file during normal initialization. Without a lock file or with `terraform init -upgrade`, Terraform can select a newer major version even when no OKE clusters are configured.
+
 ## OKE
 
 - Upgrade the official upstream OKE module from `v5.5.2` to `v5.5.4`. This includes the disabled-subnet planning fix and preserves explicit network security group creation modes when NSG IDs are unknown until apply, so Landing Zone networking and OKE can be planned together.
