@@ -1,4 +1,4 @@
-# Unreleased - 0.3.1
+# December 21, 2026 Release Notes - 0.3.1
 
 ## OCI provider compatibility
 
