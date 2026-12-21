@@ -8,7 +8,7 @@ module "oke" {
 }
 
 module "bastion" {
-  source                 = "github.com/oracle-quickstart/terraform-oci-cis-landing-zone-security.git//bastion?ref=v0.1.4"
+  source                 = "github.com/oci-landing-zones/terraform-oci-modules-security.git//bastion?ref=v0.1.4"
   bastions_configuration = var.bastions_configuration
   sessions_configuration = var.sessions_configuration
   endpoints_dependency   = { for k, v in module.oke.clusters : k => { "ip_address" : split(":", v.endpoints[0].private_endpoint)[0] } }
