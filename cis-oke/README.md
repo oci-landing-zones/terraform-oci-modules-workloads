@@ -3,8 +3,7 @@
 The `cis-oke/` directory implements the 0.3.0 refactor using only official upstream
 code. It is a release candidate for new deployments.
 Cluster and worker provisioning uses the official OKE root module
-pinned to release `v5.5.2` (the latest official release verified
-on 2026-10-14; commit `cbf5c71e33b0d804befac54b7dbb1d83a56ea090`).
+pinned to release `v5.5.4` (commit `35e16aee26b8201d2ceb9f5b28cec192fbc32a18`).
 There is no vendored snapshot, patched provider, or duplicate OCI resource
 implementation in the wrapper.
 
@@ -198,7 +197,7 @@ pending official upstream support:
 - Empty virtual pod NSG lists; upstream's `coalescelist` path either inherits
   worker NSGs or errors when both lists are empty.
 - Different managed-pool SSH keys or transit-encryption settings within one
-  cluster: v5.5.2's effective worker implementation reads the global SSH key and
+  cluster: v5.5.4's effective worker implementation reads the global SSH key and
   recomputes transit encryption from the global flag. Equal per-pool values are
   forwarded through those globals; virtual pools are excluded from this check.
 - Duplicate pool names within a cluster.
@@ -303,12 +302,12 @@ of byte-identical serialized resource objects; downstream consumers must be chec
 against the fields they actually use. Legacy `nodes` remains available regardless
 of `enable_output`; the other three outputs honor that flag.
 
-Requires Terraform >=1.4 (for built-in validation guards) and OCI provider >=8.19,
-<9. Tested locally with **Terraform 1.5.7, OCI 8.29.0, cloudinit 2.4.1**. Cloudinit
-is required by the official workers submodule even though boot scripts are
-disabled. The root module also loads Helm, null, random, time and transitive HTTP provider
-dependencies, even with ancillary features disabled. Its `oci.home` alias is
-mapped internally to the supplied OCI provider; IAM writes are disabled.
+The module requires Terraform 1.4 or later and OCI provider 8.19.0 or later.
+The official workers submodule requires Cloudinit even when boot scripts
+are disabled. The root module also loads Helm, null, random, time and HTTP
+providers even when ancillary features are disabled. The wrapper maps the
+`oci.home` alias to the supplied OCI provider and disables IAM writes.
+
 For Terraform 1.5, pass `providers = { oci = oci }` explicitly when calling the
 wrapper, as shown in the example. It
 creates an auxiliary random state-ID resource. Callers should lock tested provider
