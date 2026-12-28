@@ -9,7 +9,7 @@ This repository contains Terraform modules for managing workload resources in OC
 The following modules are available:
 
 - [Compute](./cis-compute-storage/) - supporting Compute, Block Volumes, File Storage, Compute Clusters and Cluster Networks.
-- [Object Storage](./object-storage/) - supporting private buckets, encryption, versioning and lifecycle policies.
+- [Object Storage](./object-storage/) - supporting private and public buckets, encryption, versioning and lifecycle policies.
 - [OKE](./cis-oke/) — single-cluster wrapper around the official OKE module, introduced in 0.3.0.
   Legacy users can retain a pre-0.3.0 Git tag such as `v0.2.9`.
 

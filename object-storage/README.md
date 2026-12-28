@@ -23,7 +23,7 @@ Check the [examples](./examples/) folder for actual module usage.
 ## <a name="features">Features</a>
 
 ### <a name="bucket-features">Object Storage Buckets</a>
-- Private buckets in the Standard and Archive storage tiers.
+- Standard and Archive buckets, private by default, with optional public read access.
 - Data at rest encryption with Oracle-managed keys or customer-managed keys from OCI Vault.
 - Automatic tiering of objects in Standard buckets.
 - Object versioning and object events.
@@ -122,6 +122,7 @@ Buckets are defined using the optional **buckets** attribute. In Terraform terms
 Each bucket supports the following attributes.
 
 - **name** &ndash; The bucket name in OCI. It must be unique within the namespace and region.
+- **is_public** &ndash; (Optional) Whether to allow public reads. The default is false ("NoPublicAccess"), including when omitted or null. Set *is_public* to true ("ObjectReadWithoutList") to let anyone with an object's URL read it. This applies to **all existing and future objects**. It does not allow anonymous listing or writes. [Security zones](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingbuckets_topic-To_change_the_visibility_of_a_bucket.htm) can prevent public access.
 - **compartment_id** &ndash; (Optional) The bucket compartment OCID or an identifying key in *compartments_dependency*. Required if *default_compartment_id* is undefined.
 - **kms_key_id** &ndash; (Optional) The encryption key OCID or an identifying key in *kms_dependency*. If neither *kms_key_id* nor *default_kms_key_id* is defined, OCI encrypts new buckets with an Oracle-managed key.
 - **defined_tags** &ndash; (Optional) The defined tags for the bucket. This map replaces *default_defined_tags*. Use `{}` to omit the default defined tags.
@@ -226,6 +227,7 @@ kms_dependency          = var.kms_dependency
 ## <a name="related">Related Documentation</a>
 
 - [Object Storage Service](https://docs.oracle.com/en-us/iaas/Content/Object/home.htm)
+- [Bucket Access Types in OCI Terraform Provider](https://docs.oracle.com/en-us/iaas/tools/terraform-provider-oci/latest/docs/r/objectstorage_bucket.html)
 - [Object Storage IAM Permissions](https://docs.oracle.com/en-us/iaas/Content/Identity/Reference/objectstoragepolicyreference.htm)
 - [Object Lifecycle Management](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usinglifecyclepolicies.htm)
 - [Using Vault Keys](https://docs.oracle.com/en-us/iaas/Content/KeyManagement/Tasks/usingkeys.htm)

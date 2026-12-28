@@ -34,6 +34,7 @@ resource "oci_objectstorage_bucket" "these" {
   for_each = local.buckets
 
   name                  = each.value.name
+  access_type           = each.value.is_public ? "ObjectReadWithoutList" : "NoPublicAccess"
   namespace             = data.oci_objectstorage_namespace.this[0].namespace
   compartment_id        = local.compartment_ids[each.key]
   kms_key_id            = local.kms_key_ids[each.key]

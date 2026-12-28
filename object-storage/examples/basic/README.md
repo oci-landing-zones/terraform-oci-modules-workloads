@@ -6,7 +6,7 @@ This example shows how to deploy a bucket and its lifecycle policy in OCI using 
 
 The example defines one bucket, *APP-BUCKET*, with the following characteristics.
 
-- The bucket is private and uses the Standard storage tier and an Oracle-managed encryption key (OCI defaults).
+- The bucket is private because *is_public* defaults to false. It uses the Standard storage tier and an Oracle-managed encryption key (OCI defaults).
 - The bucket inherits its compartment and freeform tags from the *default_compartment_id* and *default_freeform_tags* attributes.
 - The *versioning* attribute enables object versioning.
 - The *clean-incomplete-uploads* rule aborts multipart uploads that remain incomplete for seven days. Completed objects remain in the bucket.

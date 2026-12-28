@@ -10,6 +10,7 @@ variable "object_storage_configuration" {
     default_freeform_tags  = optional(map(string))
     buckets = optional(map(object({
       name                  = string
+      is_public             = optional(bool, false)
       compartment_id        = optional(string)
       kms_key_id            = optional(string)
       defined_tags          = optional(map(string))
