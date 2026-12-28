@@ -1,0 +1,36 @@
+# Copyright (c) 2026 Oracle and/or its affiliates.
+# Licensed under the Universal Permissive License v 1.0 as shown at https://oss.oracle.com/licenses/upl.
+
+#--------------------------------------------------------------------------------------------------------------------------------------
+# 1. Rename this file to <project-name>.auto.tfvars, where <project-name> is a name of your choice.
+# 2. Provide values for "Tenancy Connectivity Variables".
+# 3. Replace <REPLACE-BY-*> placeholders with appropriate values.
+#--------------------------------------------------------------------------------------------------------------------------------------
+
+#---------------------------------------
+# Tenancy Connectivity Variables
+#---------------------------------------
+
+tenancy_ocid = "<REPLACE-BY-TENANCY-OCID>"
+region       = "<REPLACE-BY-REGION>"
+
+#---------------------------------------
+# Input variable
+#---------------------------------------
+
+object_storage_configuration = {
+  default_compartment_id = "<REPLACE-BY-COMPARTMENT-OCID>"
+  default_freeform_tags  = { workload = "application" }
+  buckets = {
+    APP-BUCKET = {
+      name       = "<REPLACE-BY-BUCKET-NAME>"
+      versioning = "Enabled"
+      lifecycle_rules = {
+        clean-incomplete-uploads = {
+          action      = "ABORT"
+          age_in_days = 7
+        }
+      }
+    }
+  }
+}
