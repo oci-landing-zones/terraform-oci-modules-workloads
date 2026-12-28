@@ -8,7 +8,7 @@ variable "tenancy_ocid" {
 }
 
 variable "object_storage_configuration" {
-  description = "Buckets keyed by logical name, with optional compartment, Vault key, and tag defaults."
+  description = "Buckets keyed by logical name, with optional compartment, Vault key and tag defaults. See the [configuration schema](./modules/configuration/main.tf)."
   # Keep the original rule keys for comparison with the typed configuration.
   type    = any
   default = null

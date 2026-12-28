@@ -31,7 +31,7 @@
 | ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_compartments_dependency"></a> [compartments\_dependency](#input\_compartments\_dependency) | Existing compartments keyed by the logical names used in the bucket configuration. | `map(object({ id = string }))` | `{}` | no |
 | <a name="input_kms_dependency"></a> [kms\_dependency](#input\_kms\_dependency) | Existing Vault keys keyed by the logical names used in the bucket configuration. | `map(object({ id = string }))` | `{}` | no |
-| <a name="input_object_storage_configuration"></a> [object\_storage\_configuration](#input\_object\_storage\_configuration) | Buckets keyed by logical name, with optional compartment, Vault key, and tag defaults. | `any` | `null` | no |
+| <a name="input_object_storage_configuration"></a> [object\_storage\_configuration](#input\_object\_storage\_configuration) | Buckets keyed by logical name, with optional compartment, Vault key and tag defaults. See the [configuration schema](./modules/configuration/main.tf). | `any` | `null` | no |
 | <a name="input_tenancy_ocid"></a> [tenancy\_ocid](#input\_tenancy\_ocid) | OCID of the tenancy that owns the Object Storage namespace. | `string` | n/a | yes |
 
 ## Outputs

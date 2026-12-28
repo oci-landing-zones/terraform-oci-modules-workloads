@@ -2,30 +2,40 @@
 
 ## Introduction
 
-This example uses the [OCI Landing Zones Object Storage module](../../README.md) to create a private Standard bucket in the compartment defined by *compartment_ocid*.
+This example shows how to deploy a bucket and its lifecycle policy in OCI using the [OCI Landing Zones Object Storage module](../../README.md).
 
-- The bucket uses Oracle-managed encryption and has versioning enabled.
-- The *default_freeform_tags* map assigns the tag `workload = "application"`.
-- The *clean-incomplete-uploads* lifecycle rule aborts multipart uploads that remain incomplete for seven days. It leaves completed objects in the bucket.
+The example defines one bucket, *APP-BUCKET*, with the following characteristics.
+
+- The bucket is private and uses the Standard storage tier and an Oracle-managed encryption key (OCI defaults).
+- The bucket inherits its compartment and freeform tags from the *default_compartment_id* and *default_freeform_tags* attributes.
+- The *versioning* attribute enables object versioning.
+- The *clean-incomplete-uploads* rule aborts multipart uploads that remain incomplete for seven days. Completed objects remain in the bucket.
+
+See [input.auto.tfvars.template](./input.auto.tfvars.template) for the variables configuration.
 
 ## Using this example
 
-1. Configure the OCI provider credentials and region. Grant the [IAM permissions](../../README.md#iam-permissions) for bucket management and lifecycle rules in the target compartment.
-2. Copy [input.auto.tfvars.template](./input.auto.tfvars.template) to `input.auto.tfvars`. Replace the placeholders with your tenancy OCID, compartment OCID and a bucket name unique in your namespace and region.
-3. From this directory, initialize Terraform and review the plan.
+Configure your OCI provider credentials and grant the [IAM permissions](../../README.md#iam-permissions) for buckets and lifecycle policies.
 
-   ```shell
+1. Rename *input.auto.tfvars.template* to *\<project-name\>.auto.tfvars*, where *\<project-name\>* is any name of your choice.
+
+2. Within *\<project-name\>.auto.tfvars*, replace the \<REPLACE-BY-\*\> placeholders.
+   - Set *tenancy_ocid* and *region* to your tenancy OCID and deployment region.
+   - Set *default_compartment_id* to the OCID of the compartment where you want to create the bucket.
+   - Set *name* to a bucket name unique within your Object Storage namespace and region.
+
+   If you already deployed this example, keep your existing bucket name and identifying key. For example, if you used *application*, replace *APP-BUCKET* with *application* in the template. Terraform uses the key in both the bucket and lifecycle policy addresses.
+
+   Refer to the [Object Storage module README.md](../../README.md#storage) for details on the configuration attributes.
+
+3. In this folder, run the typical Terraform workflow.
+
+   ```
    terraform init
    terraform plan -out plan.out
-   ```
-
-4. Apply the plan and display the bucket details.
-
-   ```shell
    terraform apply plan.out
-   terraform output buckets
    ```
 
-The *application* entry in the **buckets** output contains the bucket OCID, name, namespace and compartment OCID.
+The *buckets* output includes the OCID, name, namespace and compartment OCID of *APP-BUCKET*.
 
-To remove the example, empty the bucket, including previous object versions and delete markers, then run `terraform destroy` from this directory.
+**Note** &ndash; Before running `terraform destroy`, empty the bucket, including previous object versions and delete markers.
