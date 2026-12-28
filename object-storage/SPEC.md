@@ -49,6 +49,8 @@
 
 ### Lifecycle rule
 
+Use only the attributes listed below. Unknown rule attributes fail validation.
+
 | Attribute | Type | Default |
 |-----------|------|---------|
 | `action` | `ARCHIVE`, `INFREQUENT_ACCESS`, `DELETE`, or `ABORT` | Required |

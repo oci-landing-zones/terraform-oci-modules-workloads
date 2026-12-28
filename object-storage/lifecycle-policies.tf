@@ -9,6 +9,18 @@ locals {
       })
     } if length(bucket.lifecycle_rules) > 0
   }
+
+  # Terraform drops extra object attributes during type conversion. An ignored
+  # prefix or enable flag could turn a scoped or paused rule into a bucket-wide delete.
+  unsupported_rule_fields = {
+    for bucket_key, rules in local.lifecycle_rules : bucket_key => flatten([
+      for name, rule in rules : [
+        for field in setsubtract(keys(var.object_storage_configuration.buckets[bucket_key].lifecycle_rules[name]), keys(rule)) :
+        "${name}.${field}"
+      ]
+    ])
+  }
+
   lifecycle_bucket_settings = {
     for key in keys(local.lifecycle_rules) : key => {
       auto_tiering = coalesce(local.buckets[key].auto_tiering, oci_objectstorage_bucket.these[key].auto_tiering, "Disabled")
@@ -43,6 +55,10 @@ resource "oci_objectstorage_object_lifecycle_policy" "these" {
   }
 
   lifecycle {
+    precondition {
+      condition     = length(local.unsupported_rule_fields[each.key]) == 0
+      error_message = "Bucket ${each.key} has unsupported lifecycle_rules attributes: ${join(", ", local.unsupported_rule_fields[each.key])}."
+    }
     precondition {
       condition = alltrue([
         for rule in values(each.value) : try(rule.age_in_days > 0 && floor(rule.age_in_days) == rule.age_in_days, false)
